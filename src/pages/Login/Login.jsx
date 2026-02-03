@@ -5,7 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import "./login.css";
+import "./Login.css";
 
 import LogoDark from "../../assets/img/logo_dark.png";
 import Logo from "../../assets/img/logo.png";
