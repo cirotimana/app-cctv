@@ -87,6 +87,11 @@ const DataTableBase = (props) => {
       paginationComponentOptions={paginationComponentOptions}
       paginationRowsPerPageOptions={[5, 10, 20, 50, 100]}
       theme={darkMode ? "myDarkTheme" : "default"}
+      noDataComponent={
+        <div className="p-4 text-center text-muted">
+          No se encontró información
+        </div>
+      }
       {...props}
       customStyles={customStyles}
     />

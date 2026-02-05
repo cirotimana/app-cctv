@@ -18,11 +18,11 @@ export const AuthProvider = ({ children }) => {
   const loginUser = async (email, password) => {
     try {
       const data = await authApi.login(email, password);
-      console.log("Datos recibidos del backend:", data);
+      // console.log("Datos recibidos del backend:", data);
 
       if (data) {
         const { user, token } = data;
-        console.log("Usuario autenticado:", user);
+        // console.log("Usuario autenticado:", user);
 
         const roles = user.Roles.map((role) => role.name);
         const permissions = user.Roles.flatMap((role) =>

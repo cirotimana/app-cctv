@@ -1,4 +1,5 @@
 import UserFormModal from "../../components/User/UserFormModal";
+import UserFilter from "../../components/User/UserFilter";
 import {
   Row,
   Col,
@@ -83,9 +84,9 @@ const User = () => {
     }
   };
 
-  const fetchUsers = async () => {
+  const fetchUsers = async (filters = {}) => {
     try {
-      const data = await userApi.getAllUsers();
+      const data = await userApi.getAllUsers(filters);
       setUsers(data);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -455,6 +456,7 @@ const User = () => {
       </Col>
 
       <Col className="px-4" md={9}>
+        <UserFilter onFilter={fetchUsers} roles={availableRoles} />
         <DataTableBase columns={columns} data={users} />
       </Col>
 

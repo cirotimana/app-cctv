@@ -17,7 +17,6 @@ import * as yup from "yup";
 const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
   const [formData, setFormData] = useState({
     confirmPassword: "",
-    currentPassword: "",
     password: "",
     username: "",
     role_id: "",
@@ -34,7 +33,6 @@ const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
       setFormData({
         username: initialData.username || "",
         email: initialData.email || "",
-        currentPassword: "",
         confirmPassword: "",
         password: "",
         role_id:
@@ -45,7 +43,6 @@ const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
     } else {
       setFormData({
         confirmPassword: "",
-        currentPassword: "",
         password: "",
         username: "",
         role_id: "",
@@ -67,13 +64,11 @@ const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
     if (!updatePassword) {
       setFormData({
         ...formData,
-        currentPassword: "",
         confirmPassword: "",
         password: "",
       });
       setErrors({
         ...errors,
-        currentPassword: undefined,
         confirmPassword: undefined,
         password: undefined,
       });
@@ -102,8 +97,8 @@ const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
       .min(2, "El nombre de usuario debe tener al menos 2 caracteres")
       .required("Nombre de usuario es obligatorio"),
     role_id: yup.string().required("El rol es obligatorio"),
-    password: yup.string().when("currentPassword", {
-      is: (currentPassword) => !!currentPassword || !initialData,
+    password: yup.string().when([], {
+      is: () => !initialData || updatePassword,
       then: yup
         .string()
         .required("Debe proporcionar una nueva contraseña")
@@ -224,30 +219,6 @@ const UserFormModal = ({ show, onHide, onSubmit, initialData, roles }) => {
                     checked={updatePassword}
                     onChange={handleUpdatePasswordChange}
                   />
-                </Form.Group>
-              )}
-
-              {initialData && updatePassword && (
-                <Form.Group controlId="formCurrentPassword" className="mb-3">
-                  <Form.Label>Contraseña Actual</Form.Label>
-                  <InputGroup>
-                    <Form.Control
-                      type={showPassword ? "text" : "password"}
-                      name="currentPassword"
-                      value={formData.currentPassword}
-                      onChange={handleInputChange}
-                      isInvalid={!!errors.currentPassword}
-                    />
-                    <Button
-                      variant="outline-secondary"
-                      onClick={toggleShowPassword}
-                    >
-                      {showPassword ? <FaEyeSlash /> : <FaEye />}
-                    </Button>
-                    <Form.Control.Feedback type="invalid">
-                      {errors.currentPassword}
-                    </Form.Control.Feedback>
-                  </InputGroup>
                 </Form.Group>
               )}
 
