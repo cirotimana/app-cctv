@@ -243,43 +243,11 @@ const TicketView = () => {
   const handleDownloadDocument = async (filename) => {
     try {
       console.log(`Intentando descargar: ${filename}`);
-
-      const response = await ticketApi.downloadAttachment(ticketId, filename);
-
-      if (!response || !response.data) {
-        throw new Error("Respuesta vacía del servidor");
-      }
-
-      const mimeType =
-        response.headers["content-type"] || "application/octet-stream";
-      const blob = new Blob([response.data], { type: mimeType });
-
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", filename);
-      document.body.appendChild(link);
-
-      const handleFocus = () => {
-        toast.success(`Archivo "${filename}" descargado correctamente.`);
-        window.removeEventListener("focus", handleFocus);
-      };
-      window.addEventListener("focus", handleFocus);
-
-      link.click();
-
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
-      if (response.status === 404) {
-        toast.error("El archivo solicitado no existe.");
-        return;
-      }
-
-      if (response.status === 500) {
-        toast.error("Error al descargar el archivo.");
-        return;
-      }
+      
+      // downloadAttachment ahora abre la URL directamente en una nueva pestaña
+      await ticketApi.downloadAttachment(ticketId, filename);
+      
+      toast.success(`Archivo "${filename}" abierto en nueva pestaña.`);
     } catch (error) {
       console.error("Error al descargar el archivo:", error);
       toast.error("No se pudo descargar el archivo.");

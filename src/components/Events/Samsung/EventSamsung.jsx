@@ -207,7 +207,7 @@ const EventSamsung = () => {
         },
         {
           when: (row) => row.store.status === 2,
-          classNames: ["status-inopertive"],
+          classNames: ["status-inoperative"],
         },
         {
           when: (row) => row.store.status === 3,

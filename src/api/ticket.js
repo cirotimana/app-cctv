@@ -93,9 +93,12 @@ export const listAttachments = async (ticketId) => {
 };
 
 export const downloadAttachment = async (ticketId, filename) => {
-  return await axios.get(`/tickets/${ticketId}/attachments/${filename}`, {
-    responseType: "blob", // 🔹 Asegurar que la respuesta se trate como Blob
-  });
+  const { data } = await axios.get(`/tickets/${ticketId}/attachments/${filename}`);
+  // El backend ahora devuelve {url: presignedUrl} en lugar de redirigir
+  if (data.url) {
+    window.open(data.url, '_blank');
+  }
+  return data;
 };
 
 
